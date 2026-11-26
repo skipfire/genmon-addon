@@ -57,10 +57,6 @@ switch:
   - platform: restart
     name: "$display_name Bridge Restart"
 
-external_components:
-  - source: github://skipfire/esphome-stream-server
-    refresh: 0s
-
 uart:
   id: uart_bus
   baud_rate: 9600
@@ -73,6 +69,13 @@ uart:
     sequence:
       - lambda: UARTDebug::log_hex(direction, bytes, ' ');   
 
-stream_server:
-   uart_id: uart_bus
-   port: 6638
+uart_tcp:
+  - id: genmon_tcp
+    uart_id: uart_bus
+    role: server
+    port: 6638
+
+binary_sensor:
+  - platform: uart_tcp
+    connected:
+      name: "$display_name Client Connected"
